@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>송도 트리플스트리트 인터랙티브 가이드북</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-map: #e9eef3;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-sky: #0ea5e9;
+      --accent-dark: #1d4ed8;
+      --bldg-a: #E96E72;
+      --bldg-b: #F2DC5D;
+      --bldg-c: #A8C957;
+      --bldg-d: #4BA3D8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.11);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ico svg {
+      display: block;
+    }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 12px 6px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E96E72 0%, #F2DC5D 48%, #4BA3D8 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .btn-soft:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 11px;
+      font-size: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 9px 36px 9px 35px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #searchInput:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+    }
+
+    #btnClearSearch {
+      position: absolute;
+      overflow: hidden;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    #btnClearSearch.visible {
+      display: inline-flex;
+    }
+
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 60;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .popular-section {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .popular-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 7px;
+    }
+
+    .popular-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pop-chip {
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pop-chip:hover {
+      background: #dbeafe;
+      color: var(--accent-dark);
+    }
+
+    .search-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .search-item:hover {
+      background: #f8fafc;
+    }
+
+    .search-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .search-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .search-item-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Floor Tabs */
+    .floor-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .floor-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .floor-tab:hover {
+      color: #0f172a;
+    }
+
+    .floor-tab.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Facility Filter Bar */
+    .facility-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .facility-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fac-pill {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .fac-pill:hover {
+      background: #e2e8f0;
+    }
+
+    .fac-pill.active {
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fac-count {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    .fac-pill.active .fac-count {
+      background: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+
+    .fac-count.other-floor {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* ==================== MAP VIEWPORT ==================== */
+    #mapViewport {
+      flex: 1 1 0%;
+      min-height: 280px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-map);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+
+    #mapViewport:active {
+      cursor: grabbing;
+    }
+
+    #mapStage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #mapStage.smooth {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating Building Jump Pills */
+    .bldg-pills {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bldg-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .bldg-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .bldg-btn.all {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .bldg-btn.a { color: #d64545; }
+    .bldg-btn.b { color: #a18b0e; }
+    .bldg-btn.c { color: #678319; }
+    .bldg-btn.d { color: #2277b0; }
+
+    /* Floor Title Floating Pill */
+    .floor-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 20;
+      display: none;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow: var(--shadow-md);
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Floating Zoom Controls */
+    .zoom-controls {
+      position: absolute;
+      right: 12px;
+      bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-pct {
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .zoom-stack {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .zoom-btn {
+      position: relative;
+      overflow: hidden;
+      width: 40px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .zoom-btn + .zoom-btn {
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .zoom-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .zoom-btn.reset {
+      height: 36px;
+    }
+
+    /* Bottom Legend Strip */
+    .legend-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--border);
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: #475569;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* ==================== REFINED ARCHITECTURAL SELECTION ANIMATIONS ==================== */
+    .store-item {
+      cursor: pointer;
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .store-item:hover .store-rect {
+      filter: brightness(1.05);
+    }
+
+    .store-label {
+      pointer-events: none;
+      font-weight: 700;
+      fill: #1e293b;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .store-dim-soft {
+      opacity: 0.72;
+    }
+
+    .fac-dim-soft {
+      opacity: 0.28;
+    }
+
+    @keyframes refinedBreath {
+      0%, 100% {
+        opacity: 0.96;
+      }
+      50% {
+        opacity: 0.68;
+      }
+    }
+
+    @keyframes refinedTrace {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+
+    @keyframes refinedFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(1.35);
+      }
+    }
+
+    .sel-outer-glow {
+      fill: rgba(37, 99, 235, 0.08);
+      stroke: #2563eb;
+      stroke-width: 2.2px;
+      animation: refinedBreath 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .sel-inner-frame {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1.5px;
+      stroke-opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .sel-light-trace {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 1.8px;
+      stroke-dasharray: 10 14;
+      stroke-linecap: round;
+      animation: refinedTrace 1.8s linear infinite;
+      pointer-events: none;
+    }
+
+    .sel-pin-group {
+      animation: refinedFloat 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .sel-pulse-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes facPulse {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      80% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .fac-node {
+      cursor: pointer;
+    }
+
+    .fac-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: facPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* ==================== ICON CLICK MICRO-ANIMATIONS ==================== */
+    @keyframes iconSpringPop {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.84); }
+      68% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .icon-pop {
+      animation: iconSpringPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rippleWave {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.38; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+
+    .click-ripple {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: currentColor;
+      pointer-events: none;
+      animation: rippleWave 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes svgBurstRing {
+      0% { transform: scale(0.65); opacity: 0.92; stroke-width: 3.4px; }
+      100% { transform: scale(2.65); opacity: 0; stroke-width: 0.8px; }
+    }
+
+    .svg-click-burst {
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+      animation: svgBurstRing 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fac-node.fac-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: iconSpringPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==================== BOTTOM SHEETS ==================== */
+    .bottom-card {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(38px + env(safe-area-inset-bottom, 0px));
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px 16px;
+      z-index: 30;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .bottom-card.hidden {
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .cat-pill {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .close-x {
+      position: relative;
+      overflow: hidden;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .close-x:hover {
+      background: #e2e8f0;
+    }
+
+    .multi-floor-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fac-drawer-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .fac-drawer-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .loc-chip {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .loc-chip:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: var(--accent-dark);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.56);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 3px 0;
+    }
+
+    .qr-preview-wrap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    #qrCanvas {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    #qrUrlInput {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #qrUrlInput:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    .steps-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      margin-top: 12px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .floor-badge { display: block; }
+      .floor-tab { font-size: 13px; }
+    }
+
+    .map-status-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(233, 238, 243, 0.92);
+      color: var(--text-main);
+      z-index: 25;
+    }
+    .map-status-overlay p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      max-width: 320px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="top-row">
+          <div class="brand">
+            <div class="brand-logo">TS</div>
+            <div class="brand-text">
+              <h1 class="brand-title">송도 트리플스트리트 <span>가이드북</span></h1>
+              <p class="brand-sub">TRIPLE STREET 층별 매장 및 편의시설 인터랙티브 안내</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="btnInfo" type="button" class="btn btn-soft">
+              <span class="ico" data-ui-icon="infoCircle"></span>
+              <span>이용안내</span>
+            </button>
+            <button id="btnQr" type="button" class="btn btn-dark">
+              <span class="ico" data-ui-icon="qr"></span>
+              <span>QR 코드</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-wrap">
+          <div class="search-box">
+            <span class="ico search-icon" data-ui-icon="search"></span>
+            <input id="searchInput" type="text" autocomplete="off" placeholder="매장 또는 편의시설 검색 (예: 자라, 스타벅스, 다이소, 화장실, 에스컬레이터)" />
+            <button id="btnClearSearch" type="button" aria-label="검색어 지우기">
+              <span class="ico" data-ui-icon="close"></span>
+            </button>
+          </div>
+          <div id="searchDropdown" class="search-dropdown">
+            <div id="popularSection" class="popular-section">
+              <div class="popular-title">인기 검색 매장</div>
+              <div id="popularChips" class="popular-chips"></div>
+            </div>
+            <div id="searchResults"></div>
+          </div>
+        </div>
+
+        <!-- Floor Tabs -->
+        <div class="floor-tabs" role="tablist">
+          <button type="button" class="floor-tab" data-floor="B1-B3">B1~B3 지하</button>
+          <button type="button" class="floor-tab active" data-floor="1F">1F 지상1층</button>
+          <button type="button" class="floor-tab" data-floor="2F">2F 지상2층</button>
+          <button type="button" class="floor-tab" data-floor="3-6F">3~6F 상층부</button>
+        </div>
+
+        <!-- Facility Filter Bar -->
+        <div id="facilityBar" class="facility-bar"></div>
+      </div>
+    </header>
+
+    <!-- ==================== MAP VIEWPORT ==================== -->
+    <main id="mapViewport">
+      <!-- Building Quick Jump -->
+      <div class="bldg-pills">
+        <button type="button" class="bldg-btn all" data-bldg="ALL">전체</button>
+        <button type="button" class="bldg-btn a" data-bldg="A">A동</button>
+        <button type="button" class="bldg-btn b" data-bldg="B">B동</button>
+        <button type="button" class="bldg-btn c" data-bldg="C">C동</button>
+        <button type="button" class="bldg-btn d" data-bldg="D">D동</button>
+      </div>
+
+      <!-- Floor Title Badge -->
+      <div id="floorBadge" class="floor-badge">1F · 송도 가로수길 / 세고비아 8번가</div>
+
+      <!-- Transform Stage -->
+      <div id="mapStage"></div>
+
+      <!-- Floating Zoom Controls -->
+      <div class="zoom-controls">
+        <div id="zoomPct" class="zoom-pct">100%</div>
+        <div class="zoom-stack">
+          <button id="btnZoomIn" type="button" class="zoom-btn" title="확대">
+            <span class="ico" data-ui-icon="zoomIn"></span>
+          </button>
+          <button id="btnZoomOut" type="button" class="zoom-btn" title="축소">
+            <span class="ico" data-ui-icon="zoomOut"></span>
+          </button>
+          <button id="btnZoomReset" type="button" class="zoom-btn reset" title="전체보기">
+            <span class="ico" data-ui-icon="fit"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Store Detail Bottom Sheet -->
+      <div id="storeCard" class="bottom-card hidden">
+        <div class="card-top">
+          <div style="min-width:0;">
+            <div class="card-badges">
+              <span id="cardBldgBadge" class="badge">A동 · 1F</span>
+              <span id="cardCatBadge" class="cat-pill">글로벌패션</span>
+            </div>
+            <h2 id="cardTitle" class="card-title">자라</h2>
+            <p id="cardDesc" class="card-desc">영업시간: 10:30 ~ 22:00</p>
+          </div>
+          <button id="btnCloseStoreCard" type="button" class="close-x" aria-label="닫기">
+            <span class="ico" data-ui-icon="close"></span>
+          </button>
+        </div>
+        <div id="cardMultiFloor" class="multi-floor-row" style="display:none;"></div>
+      </div>
+
+      <!-- Facility Results Bottom Drawer -->
+      <div id="facilityCard" class="bottom-card hidden">
+        <div class="card-top" style="align-items:center;">
+          <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+            <span id="facCardIcon" class="ico"></span>
+            <strong id="facCardTitle" style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1F 화장실</strong>
+          </div>
+          <button id="btnClearFacCard" type="button" class="btn btn-soft" style="padding:5px 9px;font-size:11px;">
+            <span>강조 해제</span>
+            <span class="ico" data-ui-icon="close"></span>
+          </button>
+        </div>
+        <div id="facCardChips" class="fac-drawer-chips"></div>
+      </div>
+
+      <!-- Bottom Legend -->
+      <div class="legend-bar">
+        <div class="legend-group">
+          <span class="legend-item"><i class="legend-dot" style="background:#E96E72;"></i>A동</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#F2DC5D;"></i>B동</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#A8C957;"></i>C동</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#4BA3D8;"></i>D동</span>
+        </div>
+        <div class="legend-group" id="legendIcons"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: 이용안내 ==================== -->
+  <div id="infoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>송도 트리플스트리트 이용안내</h3>
+        <button type="button" class="close-x" data-close="infoModal" aria-label="닫기">
+          <span class="ico" data-ui-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="info-card">
+          <h4><span class="ico" data-ui-icon="clock"></span><span>영업시간 안내</span></h4>
+          <div class="info-row"><span>일반 매장 (A~D동)</span><strong>10:30 ~ 22:00</strong></div>
+          <div class="info-row"><span>송도포차(1F) · 송도주가(1~2F)</span><strong>15:00 ~ 02:00</strong></div>
+          <div class="info-row"><span>제우스볼링 (D동 1F)</span><strong>10:30 ~ 02:00</strong></div>
+          <div class="info-row"><span>메가박스 (D동 2~4F)</span><strong>08:00 ~ 상영종료</strong></div>
+          <div class="info-row"><span>헌혈의집 송도센터 (D동 5F)</span><strong>평일 10~20시 / 주말 10~18시</strong></div>
+        </div>
+        <div class="info-card" style="background:#f0f9ff;border-color:#bae6fd;">
+          <h4><span class="ico" data-fac-icon="parking"></span><span>주차 안내</span></h4>
+          <div>• <strong>1일 5시간 무료주차</strong> (메가박스 이용 시 +1시간 총 6시간)</div>
+          <div>• 추가 요금: 10분당 500원 (일 최대 20,000원)</div>
+          <div style="color:#dc2626;font-weight:700;margin-top:4px;">※ A~D동 지하 매장은 연결되어 있으나, 지하 주차장은 동별로 연결되어 있지 않습니다.</div>
+        </div>
+        <div class="info-card">
+          <h4><span class="ico" data-ui-icon="infoCircle"></span><span>주요 편의시설 위치</span></h4>
+          <div>• <strong>안내데스크 / 유모차 대여:</strong> C동 2F</div>
+          <div>• <strong>유아휴게실:</strong> D동 1F</div>
+          <div>• <strong>현금인출기 (ATM):</strong> A동 1F</div>
+        </div>
+        <div style="font-size:12px;color:#64748b;">
+          <div><strong>주소:</strong> 인천광역시 연수구 송도과학로 16번길 33-4</div>
+          <div><strong>대표전화:</strong> 032-310-9400 / 9500</div>
+          <div><strong>홈페이지:</strong> www.triplestreet.co.kr</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QR 코드 & 배포 ==================== -->
+  <div id="qrModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>모바일 QR코드 생성 및 공유</h3>
+        <button type="button" class="close-x" data-close="qrModal" aria-label="닫기">
+          <span class="ico" data-ui-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-preview-wrap">
+          <canvas id="qrCanvas" width="210" height="210"></canvas>
+          <div style="font-size:12px;color:#64748b;margin-top:8px;font-weight:600;text-align:center;">
+            스마트폰 카메라로 스캔하면 가이드북이 바로 열립니다.
+          </div>
+        </div>
+
+        <label for="qrUrlInput" style="font-size:12px;font-weight:800;color:#1e293b;">QR코드 연결 URL</label>
+        <div class="url-row">
+          <input id="qrUrlInput" type="url" placeholder="https://example.com/" />
+          <button id="btnGenQr" type="button" class="btn btn-primary">QR 생성</button>
+        </div>
+
+        <div class="modal-btn-stack">
+          <button id="btnSaveQrPng" type="button" class="btn btn-dark btn-full">
+            <span class="ico" data-ui-icon="download"></span>
+            <span>QR 이미지 (PNG) 저장</span>
+          </button>
+          <button id="btnDownloadHtml" type="button" class="btn btn-soft btn-full" style="background:#eff6ff;color:#1d4ed8;">
+            <span class="ico" data-ui-icon="globe"></span>
+            <span>단일 HTML 파일 다운로드 (index.html)</span>
+          </button>
+        </div>
+
+        <div class="steps-box">
+          <strong>모바일 QR 연결 3단계 안내</strong><br />
+          1. 위 <strong>[단일 HTML 파일 다운로드]</strong> 버튼으로 <code>index.html</code> 저장<br />
+          2. <strong>Netlify Drop</strong> 또는 <strong>GitHub Pages</strong>에 파일을 업로드하여 공개 URL 생성<br />
+          3. 생성된 주소를 위 입력창에 넣고 <strong>[QR 생성] → [PNG 저장]</strong> 완료
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">알림</div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. 100% ORIGINAL COPYRIGHT-FREE INLINE SVG ICON LIBRARY (24x24 VIEWBOX)
+    // =========================================================================
+    const SVG_PATHS = {
+      // Escalator: Dark charcoal rounded square + diagonal belt/handrail loop + standing figure
+      escalator: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <circle cx="9.6" cy="7.4" r="1.35" fill="#ffffff"/>
+        <path d="M8.5 9.6h2.1v3.5l-2.1 2.1V9.6z" fill="#ffffff"/>
+        <path d="M5.2 18.2h2.7l7.9-7.9h3a1.6 1.6 0 0 1 0 3.2h-1.8l-7.9 7.9H5.2a1.6 1.6 0 0 1 0-3.2z" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round"/>
+      `,
+      // Restroom: Dark charcoal rounded square + white male | divider | white female
+      restroom: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <circle cx="7.4" cy="6.2" r="1.45" fill="#ffffff"/>
+        <path d="M5.4 9.5a1.2 1.2 0 0 1 1.2-1.2h1.6a1.2 1.2 0 0 1 1.2 1.2v3.6h-.9v5.2h-1v-4.6h-.2v4.6h-1v-5.2h-.9V9.5z" fill="#ffffff"/>
+        <line x1="12" y1="4.6" x2="12" y2="19.4" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.75"/>
+        <circle cx="16.6" cy="6.2" r="1.45" fill="#ffffff"/>
+        <path d="M15.4 8.3h2.4l1.5 5.9h-1.5v4.1h-1v-4.1h-.4v4.1h-1v-4.1h-1.5l1.5-5.9z" fill="#ffffff"/>
+      `,
+      // Information Desk: Dark charcoal rounded square + crisp bold white lowercase "i"
+      info: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <circle cx="12" cy="6.6" r="1.65" fill="#ffffff"/>
+        <path d="M9.7 10.3h3.6v7.4h1.4v1.6H9.3v-1.6h1.4v-5.8h-1V10.3z" fill="#ffffff"/>
+      `,
+      // Elevator: Dark charcoal rounded square + ▲▼ triangles + cabin frame with 3 standing figures
+      elevator: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <polygon points="9.2,4 11.2,7.2 7.2,7.2" fill="#ffffff"/>
+        <polygon points="14.8,7.2 16.8,4 12.8,4" fill="#ffffff"/>
+        <rect x="4.5" y="9" width="15" height="10.8" rx="1.2" fill="none" stroke="#ffffff" stroke-width="1.35"/>
+        <circle cx="8.2" cy="11.6" r="1" fill="#ffffff"/>
+        <path d="M7 13.2h2.4v2.6h-.5v2.6h-1.4v-2.6H7v-2.6z" fill="#ffffff"/>
+        <circle cx="12" cy="11.6" r="1" fill="#ffffff"/>
+        <path d="M10.8 13.2h2.4v2.6h-.5v2.6h-1.4v-2.6h-.5v-2.6z" fill="#ffffff"/>
+        <circle cx="15.8" cy="11.6" r="1" fill="#ffffff"/>
+        <path d="M14.6 13.2H17v2.6h-.5v2.6h-1.4v-2.6h-.5v-2.6z" fill="#ffffff"/>
+      `,
+      // Nursing Room: Dark charcoal rounded square + tilted white baby bottle
+      nursing: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <g transform="rotate(35 12 12)">
+          <path d="M10.8 4.4h2.4l.5 1.8h-3.4l.5-1.8z" fill="#ffffff"/>
+          <rect x="9.3" y="6.6" width="5.4" height="1.5" rx="0.6" fill="#ffffff"/>
+          <rect x="9.6" y="8.6" width="4.8" height="10.2" rx="1.4" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="11.5" y1="11.2" x2="13.8" y2="11.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="11.5" y1="13.7" x2="13.8" y2="13.7" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="11.5" y1="16.2" x2="13.8" y2="16.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      `,
+      // ATM: Dark charcoal rounded square + ATM slot & ₩ banknote
+      atm: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <rect x="4.5" y="5.5" width="15" height="2.2" rx="1" fill="#ffffff"/>
+        <rect x="6.5" y="7.5" width="11" height="11.2" rx="1.2" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+        <path d="M9 10.6l1.1 4.8 1.2-3.4h1.4l1.2 3.4 1.1-4.8M8.6 12.6h6.8" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      `,
+      // Find My Car: Crimson red rounded square (#d64545) + front-view car silhouette + roof signal arc
+      carfinder: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#d64545"/>
+        <path d="M9.2 6.6a3.8 3.8 0 0 1 5.6 0" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <path d="M6.4 12.6l1.3-3.2A1.6 1.6 0 0 1 9.2 8.4h5.6a1.6 1.6 0 0 1 1.5 1l1.3 3.2" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+        <rect x="5" y="12.2" width="14" height="4.8" rx="1.4" fill="#ffffff"/>
+        <circle cx="8" cy="14.6" r="1.05" fill="#d64545"/>
+        <circle cx="16" cy="14.6" r="1.05" fill="#d64545"/>
+        <rect x="6.4" y="16.8" width="2.2" height="2" rx="0.6" fill="#ffffff"/>
+        <rect x="15.4" y="16.8" width="2.2" height="2" rx="0.6" fill="#ffffff"/>
+      `,
+      // Parking: Dark charcoal rounded square + crisp bold white "P"
+      parking: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <path d="M8.4 18.2V5.8h4.5a3.7 3.7 0 0 1 0 7.4h-2.1v5H8.4zm2.4-7.1h2a1.6 1.6 0 1 0 0-3.2h-2v3.2z" fill="#ffffff"/>
+      `,
+      // Smoking Area: Dark charcoal rounded square + horizontal cigarette with filter gap + 2 wavy rising smoke lines
+      smoking: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <rect x="4.5" y="15.2" width="3.2" height="3.2" rx="0.5" fill="#ffffff"/>
+        <rect x="8.8" y="15.2" width="8.4" height="3.2" rx="0.5" fill="#ffffff"/>
+        <rect x="18.2" y="15.2" width="1.4" height="3.2" rx="0.4" fill="#ffffff"/>
+        <path d="M16.2 13.4c0-1.6 1.6-1.8 1.6-3.4 0-1.1-.7-1.7-1.4-2.3" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+        <path d="M19 13.4c0-1.4 1.2-1.8 1.2-3.2 0-1.1-.6-1.9-1.3-2.6" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+      `,
+      // Bicycle Parking: Dark charcoal rounded square + white bicycle silhouette
+      bike: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <circle cx="7.4" cy="15.4" r="2.7" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+        <circle cx="16.6" cy="15.4" r="2.7" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+        <path d="M7.4 15.4l3.5-5.2h3.4l2.3 5.2M10.9 10.2l1.6 5.2H7.4M9.8 8.3h2.3M14.3 10.2l.9-2.1h1.6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      `,
+      // All Amenities: Dark charcoal rounded square + white 4-square grid
+      all: `
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#3a3c40"/>
+        <rect x="5.4" y="5.4" width="5.4" height="5.4" rx="1.2" fill="#ffffff"/>
+        <rect x="13.2" y="5.4" width="5.4" height="5.4" rx="1.2" fill="#ffffff"/>
+        <rect x="5.4" y="13.2" width="5.4" height="5.4" rx="1.2" fill="#ffffff"/>
+        <rect x="13.2" y="13.2" width="5.4" height="5.4" rx="1.2" fill="#ffffff"/>
+      `,
+      // UI Icons
+      search: `
+        <circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M15.8 15.8L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      `,
+      close: `
+        <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      `,
+      zoomIn: `
+        <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      `,
+      zoomOut: `
+        <path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      `,
+      fit: `
+        <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      `,
+      qr: `
+        <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <rect x="5.8" y="5.8" width="1.9" height="1.9" fill="currentColor"/>
+        <rect x="14" y="3.5" width="6.5" height="6.5" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <rect x="16.3" y="5.8" width="1.9" height="1.9" fill="currentColor"/>
+        <rect x="3.5" y="14" width="6.5" height="6.5" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <rect x="5.8" y="16.3" width="1.9" height="1.9" fill="currentColor"/>
+        <path d="M14 14h2.5v2.5H14zM18 14h2.5v2.5H18zM14 18h2.5v2.5H14zM18 18h2.5v2.5H18z" fill="currentColor"/>
+      `,
+      infoCircle: `
+        <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="12" cy="8.2" r="1.1" fill="currentColor"/>
+        <path d="M12 11.2v4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      `,
+      clock: `
+        <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <path d="M12 7.2V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      `,
+      download: `
+        <path d="M12 4.5v10.5m0 0l-4-4m4 4l4-4M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      `,
+      globe: `
+        <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <ellipse cx="12" cy="12" rx="4" ry="8.8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M3.5 12h17" stroke="currentColor" stroke-width="1.5"/>
+      `
+    };
+
+    function renderIconHtml(name, size = 15, color = 'currentColor') {
+      const inner = SVG_PATHS[name] || SVG_PATHS.infoCircle;
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" style="color:${color};display:block;">${inner}</svg>`;
+    }
+
+    function renderSvgNestedIcon(name, cx, cy, size, color) {
+      const inner = SVG_PATHS[name] || SVG_PATHS.infoCircle;
+      const half = size / 2;
+      return `<svg x="${cx - half}" y="${cy - half}" width="${size}" height="${size}" viewBox="0 0 24 24" style="color:${color};overflow:visible;">${inner}</svg>`;
+    }
+
+    // Hydrate static UI icons in DOM
+    document.querySelectorAll('[data-ui-icon]').forEach(el => {
+      const key = el.dataset.uiIcon;
+      const sz = key === 'close' ? 13 : key === 'zoomIn' || key === 'zoomOut' ? 17 : 15;
+      el.innerHTML = renderIconHtml(key, sz);
+    });
+    document.querySelectorAll('[data-fac-icon]').forEach(el => {
+      el.innerHTML = renderIconHtml(el.dataset.facIcon, 16);
+    });
+
+    // Hydrate legend icons
+    const legendIcons = document.getElementById('legendIcons');
+    if (legendIcons) {
+      const items = [
+        ['restroom', '화장실'],
+        ['info', '안내데스크'],
+        ['elevator', '엘리베이터'],
+        ['escalator', '에스컬레이터'],
+        ['smoking', '흡연실'],
+        ['parking', '주차장']
+      ];
+      legendIcons.innerHTML = items.map(([k, lbl]) =>
+        `<span class="legend-item"><span class="ico">${renderIconHtml(k, 16)}</span><span>${lbl}</span></span>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // 2. PURE-JS ISO QR CODE ENCODER (ZERO EXTERNAL DEPENDENCIES)
+    // =========================================================================
+    const MiniQR = (function () {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+
+      function gmul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function polyMul(p1, p2) {
+        const res = new Array(p1.length + p2.length - 1).fill(0);
+        for (let i = 0; i < p1.length; i++) {
+          for (let j = 0; j < p2.length; j++) {
+            res[i + j] ^= gmul(p1[i], p2[j]);
+          }
+        }
+        return res;
+      }
+
+      function rsGenPoly(ecCount) {
+        let p = [1];
+        for (let i = 0; i < ecCount; i++) p = polyMul(p, [1, EXP[i]]);
+        return p;
+      }
+
+      function rsCompute(data, ecCount) {
+        const gen = rsGenPoly(ecCount);
+        const res = data.concat(new Array(ecCount).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const factor = res[i];
+          if (factor !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gmul(gen[j], factor);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const VERSIONS = [
+        null,
+        { size: 21, data: 19, ec: 7, align: [] },
+        { size: 25, data: 34, ec: 10, align: [18] },
+        { size: 29, data: 55, ec: 15, align: [22] },
+        { size: 33, data: 80, ec: 20, align: [26] },
+        { size: 37, data: 108, ec: 26, align: [30] },
+        { size: 41, data: 136, ec: 36, align: [34] }
+      ];
+
+      function encodeBytes(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        while (ver < VERSIONS.length && bytes.length + 2 > VERSIONS[ver].data) ver++;
+        if (ver >= VERSIONS.length) ver = VERSIONS.length - 1;
+        const spec = VERSIONS[ver];
+        const payload = bytes.slice(0, spec.data - 2);
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(payload.length, 8);
+        payload.forEach(b => pushBits(b, 8));
+        pushBits(0, Math.min(4, spec.data * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          codewords.push(v);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (codewords.length < spec.data) codewords.push(pads[pIdx++ % 2]);
+
+        const ec = rsCompute(codewords, spec.ec);
+        const allCw = codewords.concat(ec);
+
+        const n = spec.size;
+        const mat = Array.from({ length: n }, () => new Array(n).fill(null));
+        const isFunc = Array.from({ length: n }, () => new Array(n).fill(false));
+
+        function setMod(r, c, val, fn = true) {
+          if (r >= 0 && r < n && c >= 0 && c < n) {
+            mat[r][c] = val ? 1 : 0;
+            if (fn) isFunc[r][c] = true;
+          }
+        }
+
+        function drawFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const rr = r + dr, cc = c + dc;
+              if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setMod(rr, cc, inOuter && (border || inner), true);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, n - 7);
+        drawFinder(n - 7, 0);
+
+        for (let i = 8; i < n - 8; i++) {
+          setMod(6, i, i % 2 === 0, true);
+          setMod(i, 6, i % 2 === 0, true);
+        }
+
+        spec.align.forEach(pos => {
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setMod(pos + dr, pos + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+            }
+          }
+        });
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) { setMod(8, i, 0, true); setMod(i, 8, 0, true); }
+        }
+        for (let i = 0; i < 8; i++) {
+          setMod(8, n - 1 - i, 0, true);
+          setMod(n - 1 - i, 8, 0, true);
+        }
+        setMod(n - 8, 8, 1, true);
+
+        let bitIdx = 0;
+        const totalBits = allCw.length * 8;
+        let up = true;
+        for (let col = n - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < n; step++) {
+            const r = up ? n - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!isFunc[r][c]) {
+                let b = 0;
+                if (bitIdx < totalBits) {
+                  b = (allCw[bitIdx >> 3] >>> (7 - (bitIdx & 7))) & 1;
+                  bitIdx++;
+                }
+                if ((r + c) % 2 === 0) b ^= 1;
+                mat[r][c] = b;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const fmt = 0b111011111000100;
+        const fmtBits = [];
+        for (let i = 14; i >= 0; i--) fmtBits.push((fmt >>> i) & 1);
+
+        const coords1 = [
+          [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+          [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+        ];
+        const coords2 = [
+          [n-1,8],[n-2,8],[n-3,8],[n-4,8],[n-5,8],[n-6,8],[n-7,8],
+          [8,n-8],[8,n-7],[8,n-6],[8,n-5],[8,n-4],[8,n-3],[8,n-2],[8,n-1]
+        ];
+        for (let i = 0; i < 15; i++) {
+          mat[coords1[i][0]][coords1[i][1]] = fmtBits[i];
+          mat[coords2[i][0]][coords2[i][1]] = fmtBits[i];
+        }
+        return mat;
+      }
+
+      function drawToCanvas(canvas, text) {
+        const mat = encodeBytes(text || (typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.href) ? window.location.href : 'https://example.com/'));
+        const n = mat.length;
+        const quiet = 3;
+        const size = 210;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        const cell = size / (n + quiet * 2);
+        ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect(
+                Math.floor((c + quiet) * cell),
+                Math.floor((r + quiet) * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    // =========================================================================
+    // 3. CONSTANTS, FLOOR METADATA & COMPLETE STORE DATABASE
+    // =========================================================================
+    const BLDG = {
+      A: { fill: '#E96E72', stroke: '#C84B50', badge: '#DC575C', name: 'A동' },
+      B: { fill: '#F2DC5D', stroke: '#C9B32C', badge: '#D1B920', name: 'B동' },
+      C: { fill: '#A8C957', stroke: '#7F9F2F', badge: '#88AC33', name: 'C동' },
+      D: { fill: '#4BA3D8', stroke: '#2B7EB0', badge: '#348FC7', name: 'D동' },
+      G: { fill: '#CBD5E1', stroke: '#64748B', badge: '#64748B', name: '공용' }
+    };
+
+    const FLOOR_INFO = {
+      'B1-B3': { title: 'B1~B3 지하 · 나폴리 1번가 / 메이플파크', w: 1440, h: 580 },
+      '1F':    { title: '1F 지상1층 · 송도 가로수길 / 세고비아 8번가', w: 1440, h: 580 },
+      '2F':    { title: '2F 지상2층 · 하바나 2번가 / 송도주가 / 송도놀이터', w: 1440, h: 580 },
+      '3-6F':  { title: '3~6F 상층부 · 골든파크 / 메가박스 / 축구교실', w: 1360, h: 500 }
+    };
+
+    const BLDG_RECTS = {
+      '1F':    { A: [25, 20, 265, 535], B: [305, 85, 255, 455], C: [575, 95, 330, 445], D: [920, 75, 500, 465] },
+      '2F':    { A: [25, 20, 265, 535], B: [305, 85, 255, 455], C: [575, 95, 330, 445], D: [920, 75, 500, 465] },
+      'B1-B3': { A: [25, 25, 265, 530], B: [305, 130, 255, 360], C: [575, 130, 330, 360], D: [920, 120, 500, 420] },
+      '3-6F':  { A: [60, 45, 210, 405], B: [285, 115, 215, 300], C: [515, 120, 255, 295], D: [785, 115, 540, 300] }
+    };
+
+    let STORES = [];
+
+    // =========================================================================
+    // 4. CONVENIENCE FACILITIES DATA
+    // =========================================================================
+    const FAC_TYPES = [
+      { key: 'restroom',  label: '화장실',       color: '#3a3c40', aliases: ['화장실','wc','변기'] },
+      { key: 'info',      label: '안내데스크',   color: '#3a3c40', aliases: ['안내데스크','안내','유모차','유모차대여'] },
+      { key: 'elevator',  label: '엘리베이터',   color: '#3a3c40', aliases: ['엘리베이터','엘베','ev'] },
+      { key: 'escalator', label: '에스컬레이터', color: '#3a3c40', aliases: ['에스컬레이터','에스컬','es'] },
+      { key: 'smoking',   label: '흡연실',       color: '#3a3c40', aliases: ['흡연실','흡연구역','담배'] },
+      { key: 'nursing',   label: '유아휴게실',   color: '#3a3c40', aliases: ['유아휴게실','수유실','기저귀'] },
+      { key: 'atm',       label: '현금인출기',   color: '#3a3c40', aliases: ['현금인출기','atm','현금'] },
+      { key: 'carfinder', label: '내차찾기',     color: '#d64545', aliases: ['내차찾기','차량위치'] },
+      { key: 'parking',   label: '주차장',       color: '#3a3c40', aliases: ['주차장','주차'] },
+      { key: 'bike',      label: '자전거',       color: '#3a3c40', aliases: ['자전거'] }
+    ];
+    const FAC_TYPE_MAP = Object.fromEntries(FAC_TYPES.map(t => [t.key, t]));
+
+    let FACILITIES = [];
+
+    // =========================================================================
+    // 5. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    let currentFloor = '1F';
+    let selectedStore = null;
+    let activeFacType = null; // null | 'ALL' | 'restroom' | ...
+    let scale = 1, tx = 0, ty = 0;
+    const MIN_SCALE = 0.2, MAX_SCALE = 4.5;
+
+    const viewport = document.getElementById('mapViewport');
+    const stage = document.getElementById('mapStage');
+    const zoomPct = document.getElementById('zoomPct');
+    const floorBadge = document.getElementById('floorBadge');
+    const facilityBar = document.getElementById('facilityBar');
+    const searchInput = document.getElementById('searchInput');
+    const btnClearSearch = document.getElementById('btnClearSearch');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const popularSection = document.getElementById('popularSection');
+    const popularChips = document.getElementById('popularChips');
+    const searchResults = document.getElementById('searchResults');
+    const storeCard = document.getElementById('storeCard');
+    const cardBldgBadge = document.getElementById('cardBldgBadge');
+    const cardCatBadge = document.getElementById('cardCatBadge');
+    const cardTitle = document.getElementById('cardTitle');
+    const cardDesc = document.getElementById('cardDesc');
+    const cardMultiFloor = document.getElementById('cardMultiFloor');
+    const facilityCard = document.getElementById('facilityCard');
+    const facCardIcon = document.getElementById('facCardIcon');
+    const facCardTitle = document.getElementById('facCardTitle');
+    const facCardChips = document.getElementById('facCardChips');
+
+    function esc(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 6. SVG FLOOR MAP RENDERER WITH REFINED SELECTION OVERLAY
+    // =========================================================================
+    function buildArchitectureSvg(floor) {
+      if (floor === '1F' || floor === '2F') {
+        const corridors = floor === '1F'
+          ? `
+            <text x="434" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 세고비아 8번가 &gt;&gt;</text>
+            <text x="740" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 세고비아 8번가 &gt;&gt;</text>
+            <text x="145" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 테크노파크역 방면</text>
+            <text x="434" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 송도 가로수길 &gt;&gt;</text>
+            <text x="1150" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 송도 가로수길 &gt;&gt;</text>
+            ${zoneBadge(356, 62, 36, ['송도포차'])}
+            ${zoneBadge(766, 326, 38, ['송도', '酒家'])}
+            ${zoneBadge(1106, 190, 38, ['송도', '놀이터'])}
+          `
+          : `
+            <text x="155" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 하바나 2번가 &gt;&gt;</text>
+            <text x="434" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 하바나 2번가 &gt;&gt;</text>
+            <text x="740" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 송도주가 &gt;&gt;</text>
+            <text x="740" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 송도주가 &gt;&gt;</text>
+            <text x="1150" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 송도 놀이터 &gt;&gt;</text>
+            ${zoneBadge(766, 326, 38, ['송도', '酒家'])}
+            ${zoneBadge(1106, 224, 38, ['송도', '놀이터'])}
+          `;
+        return `
+          <rect x="30" y="18" width="255" height="538" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="308" y="98" width="252" height="394" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="576" y="98" width="326" height="374" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="920" y="80" width="504" height="412" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="24" y="180" width="1335" height="24" fill="#ffffff"/>
+          <rect x="24" y="352" width="1335" height="24" fill="#ffffff"/>
+          ${corridors}
+          ${bldgLabel(158, 568, 'A동', '#DC575C')}
+          ${bldgLabel(434, 520, 'B동', '#D1B920')}
+          ${bldgLabel(740, 502, 'C동', '#88AC33')}
+          ${bldgLabel(1165, 520, 'D동', '#348FC7')}
+        `;
+      }
+      if (floor === 'B1-B3') {
+        return `
+          <rect x="30" y="32" width="256" height="504" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="306" y="174" width="254" height="264" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="576" y="174" width="326" height="264" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="920" y="174" width="502" height="264" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+          <rect x="32" y="292" width="1296" height="44" fill="#ffffff"/>
+          <text x="150" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 나폴리 1번가 &gt;&gt;</text>
+          <text x="434" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 나폴리 1번가 &gt;&gt;</text>
+          <text x="740" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 나폴리 1번가 &gt;&gt;</text>
+          <text x="875" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">메이플파크</text>
+          <text x="1125" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">&lt;&lt; 나폴리 1번가 &gt;&gt;</text>
+          ${bldgLabel(158, 558, 'A동 (B2)', '#DC575C')}
+          ${bldgLabel(434, 480, 'B동 (B3)', '#D1B920')}
+          ${bldgLabel(740, 480, 'C동 (B2)', '#88AC33')}
+          ${bldgLabel(1165, 480, 'D동 (B1/B2)', '#348FC7')}
+        `;
+      }
+      return `
+        <rect x="65" y="54" width="200" height="386" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        <rect x="285" y="136" width="215" height="240" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        <rect x="515" y="140" width="255" height="236" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        <rect x="780" y="140" width="254" height="236" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        <rect x="1036" y="140" width="144" height="236" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        <rect x="1182" y="140" width="144" height="236" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.1"/>
+        ${bldgLabel(165, 464, 'A동 (3-4F)', '#DC575C')}
+        ${bldgLabel(392, 412, 'B동 (3-4F)', '#D1B920')}
+        ${bldgLabel(642, 412, 'C동 (3F)', '#88AC33')}
+        ${bldgLabel(1055, 412, 'D동 (3-6F)', '#348FC7')}
+      `;
+    }
+
+    function zoneBadge(cx, cy, r, lines) {
+      const tspans = lines.map((ln, i) => {
+        const y = cy + (i - (lines.length - 1) / 2) * 14;
+        return `<text x="${cx}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="800" fill="#0f172a">${esc(ln)}</text>`;
+      }).join('');
+      return `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#334155" stroke-width="1.8" stroke-dasharray="4 3"/>${tspans}</g>`;
+    }
+
+    function bldgLabel(x, y, text, color) {
+      return `<g><rect x="${x - 44}" y="${y - 12}" width="88" height="24" rx="12" fill="${color}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="800" fill="#ffffff">${esc(text)}</text></g>`;
+    }
+
+    function isFacMatched(fac) {
+      if (!activeFacType) return false;
+      if (activeFacType === 'ALL') return true;
+      return fac.type === activeFacType;
+    }
+
+    function buildRefinedSelectionSvg(s) {
+      const pad = 4;
+      const x1 = s.x - pad, y1 = s.y - pad;
+      const x2 = s.x + s.w + pad, y2 = s.y + s.h + pad;
+      const rw = x2 - x1, rh = y2 - y1;
+      const cx = s.x + s.w / 2;
+      const b = BLDG[s.bldg] || BLDG.G;
+      const tagText = `${b.name} ${s.floor}`;
+      const pillText = `${s.name} · ${tagText}`;
+      const pw = Math.max(106, pillText.length * 8.6 + 30);
+      const topY = s.y - 12;
+
+      return `
+        <g>
+          <!-- Soft-focus luminous architectural outer glow -->
+          <rect class="sel-outer-glow" x="${x1}" y="${y1}" width="${rw}" height="${rh}" rx="7" ry="7" filter="url(#refinedGlow)"/>
+          <!-- Crisp inner highlight frame -->
+          <rect class="sel-inner-frame" x="${s.x + 1}" y="${s.y + 1}" width="${Math.max(2, s.w - 2)}" height="${Math.max(2, s.h - 2)}" rx="4" ry="4"/>
+          <!-- Smooth flowing light-trace dashed stroke -->
+          <rect class="sel-light-trace" x="${x1 - 2.5}" y="${y1 - 2.5}" width="${rw + 5}" height="${rh + 5}" rx="9" ry="9"/>
+          <!-- Sleek dark-glass floating location pill -->
+          <g class="sel-pin-group" filter="url(#pinShadow)">
+            <polygon points="${cx},${topY + 4} ${cx - 6},${topY - 4} ${cx + 6},${topY - 4}" fill="#0f172a"/>
+            <rect x="${cx - pw / 2}" y="${topY - 31}" width="${pw}" height="28" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="rgba(148, 163, 184, 0.55)" stroke-width="1.2"/>
+            <circle class="sel-pulse-dot" cx="${cx - pw / 2 + 14}" cy="${topY - 17}" r="3.8" fill="#38bdf8"/>
+            <text x="${cx + 7}" y="${topY - 17}" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#ffffff">${esc(pillText)}</text>
+          </g>
+        </g>
+      `;
+    }
+
+    function triggerSvgFacBurst(facEl, fac) {
+      if (facEl) {
+        facEl.classList.remove('fac-pop');
+        void facEl.getBoundingClientRect();
+        facEl.classList.add('fac-pop');
+        setTimeout(() => facEl.classList.remove('fac-pop'), 300);
+      }
+      const hlGroup = document.getElementById('highlightGroup');
+      if (!hlGroup || !fac) return;
+      const ft = FAC_TYPE_MAP[fac.type] || { color: '#2563eb' };
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', fac.x);
+      ring.setAttribute('cy', fac.y);
+      ring.setAttribute('r', '14');
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', ft.color);
+      ring.setAttribute('class', 'svg-click-burst');
+      hlGroup.appendChild(ring);
+      setTimeout(() => ring.remove(), 480);
+    }
+
+    // Delegated tactile click effect (spring scale-pop + circular ripple) for all UI icon buttons
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('.fac-pill, .btn, .zoom-btn, .close-x, #btnClearSearch');
+      if (!target) return;
+      const ico = target.querySelector('.ico');
+      if (ico) {
+        ico.classList.remove('icon-pop');
+        void ico.offsetWidth;
+        ico.classList.add('icon-pop');
+        setTimeout(() => ico.classList.remove('icon-pop'), 300);
+      }
+      const rect = target.getBoundingClientRect();
+      const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      target.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+    });
+
+    function renderFloor(floor) {
+      currentFloor = FLOOR_INFO[floor] ? floor : '1F';
+      const meta = FLOOR_INFO[currentFloor];
+      floorBadge.textContent = meta.title;
+      document.querySelectorAll('.floor-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.floor === currentFloor);
+      });
+
+      const floorStores = STORES.filter(s => s.floor === currentFloor);
+      const floorFacs = FACILITIES.filter(f => f.floor === currentFloor);
+      const hasFacFilter = Boolean(activeFacType);
+      const hasSelectedOnFloor = Boolean(selectedStore && selectedStore.floor === currentFloor);
+
+      const storesSvg = floorStores.map(s => {
+        const st = BLDG[s.bldg] || BLDG.G;
+        const lines = (s.label || s.name).split('\n');
+        const minD = Math.min(s.w, s.h);
+        const fs = minD < 28 ? 8 : minD < 40 ? 9 : minD > 80 && s.w > 85 ? 12.5 : 10.5;
+        const lh = fs * 1.22;
+        const startY = s.y + s.h / 2 - (lines.length * lh) / 2 + lh / 2;
+        const textHtml = lines.map((ln, idx) =>
+          `<text class="store-label" x="${s.x + s.w / 2}" y="${startY + idx * lh}" font-size="${fs}">${esc(ln)}</text>`
+        ).join('');
+        const isDim = hasFacFilter ? 'fac-dim-soft' : (hasSelectedOnFloor && selectedStore.id !== s.id ? 'store-dim-soft' : '');
+        return `
+          <g class="store-item ${isDim}" data-store-id="${s.id}">
+            <rect class="store-rect" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="5" ry="5" fill="${st.fill}" stroke="#ffffff" stroke-width="1.6"/>
+            ${textHtml}
+          </g>
+        `;
+      }).join('');
+
+      const sortedFacs = [...floorFacs].sort((a, b) => (isFacMatched(a) ? 1 : 0) - (isFacMatched(b) ? 1 : 0));
+      const facsSvg = sortedFacs.map(f => {
+        const ft = FAC_TYPE_MAP[f.type];
+        const matched = isFacMatched(f);
+        if (matched) {
+          const tag = f.type === 'elevator' ? f.label : ft.label;
+          const pw = Math.max(54, tag.length * 9 + 16);
+          const ringColor = f.type === 'carfinder' ? '#d64545' : '#2563eb';
+          return `
+            <g class="fac-node" data-fac-id="${f.id}">
+              <circle class="fac-pulse-ring" cx="${f.x}" cy="${f.y}" r="20" fill="none" stroke="${ringColor}" stroke-width="3.2"/>
+              <rect x="${f.x - 16}" y="${f.y - 16}" width="32" height="32" rx="7.5" fill="#ffffff" filter="url(#pinShadow)"/>
+              ${renderSvgNestedIcon(f.type, f.x, f.y, 29, '#ffffff')}
+              <rect x="${f.x - pw / 2}" y="${f.y - 39}" width="${pw}" height="19" rx="9.5" fill="rgba(15, 23, 42, 0.92)" stroke="#ffffff" stroke-width="1.2"/>
+              <text x="${f.x}" y="${f.y - 29.5}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="800" fill="#ffffff">${esc(tag)}</text>
+            </g>
+          `;
+        }
+        return `
+          <g class="fac-node ${hasFacFilter ? 'fac-dim-soft' : ''}" data-fac-id="${f.id}">
+            ${renderSvgNestedIcon(f.type, f.x, f.y, 18.5, '#ffffff')}
+          </g>
+        `;
+      }).join('');
+
+      const highlightSvg = hasSelectedOnFloor ? buildRefinedSelectionSvg(selectedStore) : '';
+
+      stage.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" id="floorSvg" viewBox="0 0 ${meta.w} ${meta.h}" width="${meta.w}" height="${meta.h}" style="display:block;">
+          <defs>
+            <filter id="refinedGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#2563eb" flood-opacity="0.45"/>
+              <feDropShadow dx="0" dy="0" stdDeviation="11" flood-color="#0ea5e9" flood-opacity="0.28"/>
+            </filter>
+            <filter id="pinShadow" x="-25%" y="-25%" width="150%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="${meta.w}" height="${meta.h}" fill="#E9EEF3"/>
+          ${buildArchitectureSvg(currentFloor)}
+          <g id="storesGroup">${storesSvg}</g>
+          <g id="facsGroup">${facsSvg}</g>
+          <g id="highlightGroup">${highlightSvg}</g>
+        </svg>
+      `;
+
+      stage.querySelectorAll('.store-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const st = STORES.find(x => x.id === el.dataset.storeId);
+          if (st) selectStore(st, false);
+        });
+      });
+
+      stage.querySelectorAll('.fac-node').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const fc = FACILITIES.find(x => x.id === el.dataset.facId);
+          if (fc) {
+            triggerSvgFacBurst(el, fc);
+            selectFacility(fc);
+          }
+        });
+      });
+
+      renderFacilityBar();
+    }
+
+    // =========================================================================
+    // 7. SAFE ZOOM, PAN & FIT-TO-SCREEN ENGINE
+    // =========================================================================
+    function applyTransform(smooth) {
+      if (!Number.isFinite(scale) || scale <= 0) scale = 1;
+      if (!Number.isFinite(tx)) tx = 0;
+      if (!Number.isFinite(ty)) ty = 0;
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
+      stage.classList.toggle('smooth', Boolean(smooth));
+      stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+      zoomPct.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitToScreen(smooth, forceWhole) {
+      const meta = FLOOR_INFO[currentFloor];
+      const vw = viewport.clientWidth || window.innerWidth || 1000;
+      const vh = viewport.clientHeight || Math.max(300, window.innerHeight - 180) || 500;
+      if (!forceWhole && vw <= 640 && BLDG_RECTS[currentFloor] && BLDG_RECTS[currentFloor].A) {
+        const r = BLDG_RECTS[currentFloor].A;
+        const mScale = Math.max(0.85, Math.min(1.35, (vw - 36) / r[2]));
+        scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, mScale));
+        tx = (vw - r[2] * scale) / 2 - r[0] * scale;
+        ty = Math.min(28 - r[1] * scale, (vh - r[3] * scale) / 2 - r[1] * scale);
+        if (ty < 16 - r[1] * scale) ty = 16 - r[1] * scale;
+        applyTransform(smooth);
+        return;
+      }
+      const sx = (vw - 24) / meta.w;
+      const sy = (vh - 64) / meta.h;
+      const raw = Math.min(sx, sy);
+      scale = Math.max(MIN_SCALE, Math.min(1.25, Number.isFinite(raw) && raw > 0 ? raw : 0.7));
+      tx = (vw - meta.w * scale) / 2;
+      ty = (vh - meta.h * scale) / 2;
+      applyTransform(smooth);
+    }
+
+    function focusRect(x, y, w, h, maxZ) {
+      const vw = viewport.clientWidth || window.innerWidth || 1000;
+      const vh = viewport.clientHeight || Math.max(300, window.innerHeight - 180) || 500;
+      const z = Math.min(maxZ || 2.3, Math.max(1.1, Math.min((vw * 0.65) / Math.max(w, 110), (vh * 0.55) / Math.max(h, 110))));
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, z));
+      tx = vw / 2 - (x + w / 2) * scale;
+      ty = vh * 0.43 - (y + h / 2) * scale;
+      applyTransform(true);
+    }
+
+    function zoomAt(factor, clientX, clientY, smooth) {
+      const rect = viewport.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * factor));
+      const ratio = next / scale;
+      tx = px - (px - tx) * ratio;
+      ty = py - (py - ty) * ratio;
+      scale = next;
+      applyTransform(smooth);
+    }
+
+    let dragging = false, startX = 0, startY = 0;
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      stage.classList.remove('smooth');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      applyTransform(false);
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomAt(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY, false);
+    }, { passive: false });
+
+    let tMode = null, lastDist = 0;
+    viewport.addEventListener('touchstart', (e) => {
+      stage.classList.remove('smooth');
+      if (e.touches.length === 1) {
+        tMode = 'pan';
+        startX = e.touches[0].clientX - tx;
+        startY = e.touches[0].clientY - ty;
+      } else if (e.touches.length === 2) {
+        tMode = 'pinch';
+        lastDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: false });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (tMode === 'pan' && e.touches.length === 1) {
+        e.preventDefault();
+        tx = e.touches[0].clientX - startX;
+        ty = e.touches[0].clientY - startY;
+        applyTransform(false);
+      } else if (tMode === 'pinch' && e.touches.length === 2) {
+        e.preventDefault();
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        if (lastDist > 0) zoomAt(dist / lastDist, mx, my, false);
+        lastDist = dist;
+      }
+    }, { passive: false });
+    viewport.addEventListener('touchend', () => { tMode = null; });
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      const r = viewport.getBoundingClientRect();
+      zoomAt(1.28, r.left + r.width / 2, r.top + r.height / 2, true);
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      const r = viewport.getBoundingClientRect();
+      zoomAt(0.76, r.left + r.width / 2, r.top + r.height / 2, true);
+    });
+    document.getElementById('btnZoomReset').addEventListener('click', () => fitToScreen(true, true));
+
+    // =========================================================================
+    // 8. STORE SELECTION & FACILITY FILTERING
+    // =========================================================================
+    function selectStore(store, shouldZoom) {
+      activeFacType = null;
+      facilityCard.classList.add('hidden');
+      selectedStore = store;
+      renderFloor(store.floor);
+
+      const b = BLDG[store.bldg] || BLDG.G;
+      const flLabel = store.floors && store.floors.length > 1 ? `${store.floors.join('·')} 복층` : store.floor;
+      cardBldgBadge.textContent = `${b.name} · ${flLabel}`;
+      cardBldgBadge.style.background = b.badge;
+      cardCatBadge.textContent = store.cat;
+      cardTitle.textContent = store.name;
+      cardDesc.textContent = `영업시간: ${store.hours}`;
+
+      if (store.floors && store.floors.length > 1) {
+        cardMultiFloor.style.display = 'flex';
+        cardMultiFloor.innerHTML = `<span style="font-size:11px;font-weight:700;color:#64748b;">다른 층 이동:</span>`;
+        store.floors.forEach(fl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = fl === store.floor ? 'btn btn-primary' : 'btn btn-soft';
+          btn.style.padding = '5px 10px';
+          btn.style.fontSize = '11.5px';
+          btn.textContent = `${fl} 보기`;
+          btn.addEventListener('click', () => {
+            const target = STORES.find(s => s.floor === fl && s.name === store.name) ||
+                           STORES.find(s => s.floor === fl && s.name.includes(store.name.split('(')[0]));
+            if (target) selectStore(target, true);
+            else { renderFloor(fl); fitToScreen(true); }
+          });
+          cardMultiFloor.appendChild(btn);
+        });
+      } else {
+        cardMultiFloor.style.display = 'none';
+      }
+
+      storeCard.classList.remove('hidden');
+      if (shouldZoom) focusRect(store.x, store.y, store.w, store.h, 2.35);
+    }
+
+    function clearStoreSelection() {
+      selectedStore = null;
+      storeCard.classList.add('hidden');
+      renderFloor(currentFloor);
+    }
+
+    function renderFacilityBar() {
+      facilityBar.innerHTML = '';
+
+      FAC_TYPES.forEach(ft => {
+        const cnt = FACILITIES.filter(f => f.floor === currentFloor && f.type === ft.key).length;
+        const active = activeFacType === ft.key;
+        let badgeTxt = String(cnt);
+        let extraCls = '';
+        if (cnt === 0) {
+          const other = FACILITIES.find(f => f.type === ft.key);
+          badgeTxt = other ? other.floor : '0';
+          extraCls = 'other-floor';
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `fac-pill ${active ? 'active' : ''}`;
+        if (active) btn.style.background = ft.color;
+        btn.innerHTML = `<span class="ico">${renderIconHtml(ft.key, 17)}</span><span>${ft.label}</span><span class="fac-count ${extraCls}">${badgeTxt}</span>`;
+        btn.addEventListener('click', () => toggleFacility(ft.key));
+        facilityBar.appendChild(btn);
+      });
+
+      const allCnt = FACILITIES.filter(f => f.floor === currentFloor).length;
+      const allActive = activeFacType === 'ALL';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `fac-pill ${allActive ? 'active' : ''}`;
+      if (allActive) allBtn.style.background = '#0f172a';
+      allBtn.innerHTML = `<span class="ico">${renderIconHtml('all', 17)}</span><span>전체 편의시설</span><span class="fac-count">${allCnt}</span>`;
+      allBtn.addEventListener('click', () => toggleFacility('ALL'));
+      facilityBar.appendChild(allBtn);
+    }
+
+    function toggleFacility(key) {
+      if (activeFacType === key) {
+        clearFacilityFilter();
+        return;
+      }
+      selectedStore = null;
+      storeCard.classList.add('hidden');
+
+      if (key !== 'ALL') {
+        const onCurr = FACILITIES.filter(f => f.floor === currentFloor && f.type === key);
+        if (onCurr.length === 0) {
+          const other = FACILITIES.find(f => f.type === key);
+          if (other) {
+            const ft = FAC_TYPE_MAP[key];
+            activeFacType = key;
+            renderFloor(other.floor);
+            updateFacilityCard();
+            focusFacilityList(FACILITIES.filter(f => f.floor === currentFloor && f.type === key));
+            showToast(`${ft.label}이(가) 위치한 ${other.floor}으로 이동했습니다.`);
+            return;
+          }
+        }
+      }
+
+      activeFacType = key;
+      renderFloor(currentFloor);
+      updateFacilityCard();
+      focusFacilityList(FACILITIES.filter(f => f.floor === currentFloor && isFacMatched(f)));
+    }
+
+    function focusFacilityList(list) {
+      if (!list || list.length === 0) return;
+      if (list.length === 1) {
+        focusRect(list[0].x - 45, list[0].y - 45, 90, 90, 2.2);
+        return;
+      }
+      const xs = list.map(f => f.x), ys = list.map(f => f.y);
+      const minX = Math.min(...xs) - 60, maxX = Math.max(...xs) + 60;
+      const minY = Math.min(...ys) - 60, maxY = Math.max(...ys) + 60;
+      focusRect(minX, minY, maxX - minX, maxY - minY, 1.4);
+    }
+
+    function updateFacilityCard() {
+      if (!activeFacType) {
+        facilityCard.classList.add('hidden');
+        return;
+      }
+      const list = FACILITIES.filter(f => f.floor === currentFloor && isFacMatched(f));
+      if (list.length === 0) {
+        facilityCard.classList.add('hidden');
+        return;
+      }
+      const isAll = activeFacType === 'ALL';
+      const ft = isAll ? { key: 'all', label: '전체 편의시설', color: '#0f172a' } : FAC_TYPE_MAP[activeFacType];
+      facCardIcon.innerHTML = renderIconHtml(ft.key, 17, ft.color);
+      facCardTitle.textContent = `${currentFloor} ${ft.label} ${list.length}곳`;
+      facCardChips.innerHTML = '';
+      list.forEach(f => {
+        const b = BLDG[f.bldg] || BLDG.G;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'loc-chip';
+        chip.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${b.badge};display:inline-block;"></span><span>${esc(f.label)}</span>`;
+        chip.addEventListener('click', () => {
+          focusRect(f.x - 35, f.y - 35, 70, 70, 2.5);
+          showToast(f.detail);
+        });
+        facCardChips.appendChild(chip);
+      });
+      facilityCard.classList.remove('hidden');
+    }
+
+    function selectFacility(f) {
+      const ft = FAC_TYPE_MAP[f.type];
+      const b = BLDG[f.bldg] || BLDG.G;
+      facilityCard.classList.add('hidden');
+      cardBldgBadge.textContent = `${b.name} · ${f.floor}`;
+      cardBldgBadge.style.background = b.badge;
+      cardCatBadge.textContent = `편의시설 · ${ft.label}`;
+      cardTitle.innerHTML = `<span class="ico">${renderIconHtml(ft.key, 18, ft.color)}</span><span>${esc(f.label)}</span>`;
+      cardDesc.textContent = f.detail;
+      cardMultiFloor.style.display = 'none';
+      storeCard.classList.remove('hidden');
+      focusRect(f.x - 35, f.y - 35, 70, 70, 2.4);
+    }
+
+    function clearFacilityFilter() {
+      activeFacType = null;
+      facilityCard.classList.add('hidden');
+      renderFloor(currentFloor);
+    }
+
+    // =========================================================================
+    // 9. SEARCH & AUTOCOMPLETE
+    // =========================================================================
+    const POPULAR = ['자라', '스타벅스', '다이소', '메가박스', '무신사스탠다드', '올리브영'];
+    POPULAR.forEach(term => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pop-chip';
+      b.textContent = term;
+      b.addEventListener('click', () => {
+        searchInput.value = term;
+        btnClearSearch.classList.add('visible');
+        const m = searchStores(term);
+        if (m.length) pickStore(m[0]);
+      });
+      popularChips.appendChild(b);
+    });
+
+    function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ''); }
+
+    function searchStores(q) {
+      const nq = norm(q);
+      if (!nq) return [];
+      const hits = STORES.filter(s =>
+        norm(s.name).includes(nq) ||
+        norm(s.cat).includes(nq) ||
+        (s.aliases && s.aliases.some(a => norm(a).includes(nq)))
+      );
+      const map = new Map();
+      hits.forEach(s => {
+        if (!map.has(s.name) || s.floor === currentFloor) map.set(s.name, s);
+      });
+      return Array.from(map.values());
+    }
+
+    function renderDropdown() {
+      const q = searchInput.value.trim();
+      btnClearSearch.classList.toggle('visible', q.length > 0);
+      if (!q) {
+        popularSection.style.display = 'block';
+        searchResults.innerHTML = '';
+        searchDropdown.classList.add('open');
+        return;
+      }
+      popularSection.style.display = 'none';
+      const nq = norm(q);
+      const facHits = FAC_TYPES.filter(ft => norm(ft.label).includes(nq) || ft.aliases.some(a => norm(a).includes(nq)));
+      const storeHits = searchStores(q);
+      searchResults.innerHTML = '';
+
+      if (facHits.length === 0 && storeHits.length === 0) {
+        searchResults.innerHTML = `<div style="padding:16px;text-align:center;font-size:12px;color:#94a3b8;">일치하는 매장 또는 편의시설이 없습니다.</div>`;
+      } else {
+        facHits.forEach(ft => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'search-item';
+          item.innerHTML = `
+            <div class="search-item-left">
+              <span class="ico">${renderIconHtml(ft.key, 18, ft.color)}</span>
+              <div>
+                <div class="search-item-name">${ft.label} 전체 보기</div>
+                <div class="search-item-cat">편의시설 · 지도에서 모두 강조</div>
+              </div>
+            </div>
+            <span class="badge" style="background:${ft.color};">편의시설</span>
+          `;
+          item.addEventListener('click', () => {
+            searchDropdown.classList.remove('open');
+            searchInput.blur();
+            toggleFacility(ft.key);
+          });
+          searchResults.appendChild(item);
+        });
+
+        storeHits.slice(0, 12).forEach(s => {
+          const b = BLDG[s.bldg] || BLDG.G;
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'search-item';
+          item.innerHTML = `
+            <div>
+              <div class="search-item-name">${esc(s.name)}</div>
+              <div class="search-item-cat">${esc(s.cat)}</div>
+            </div>
+            <span class="badge" style="background:${b.badge};">${b.name} ${s.floor}</span>
+          `;
+          item.addEventListener('click', () => pickStore(s));
+          searchResults.appendChild(item);
+        });
+      }
+      searchDropdown.classList.add('open');
+    }
+
+    function pickStore(s) {
+      searchDropdown.classList.remove('open');
+      searchInput.blur();
+      selectStore(s, true);
+      showToast(`'${s.name}' 위치로 이동했습니다.`);
+    }
+
+    searchInput.addEventListener('focus', renderDropdown);
+    searchInput.addEventListener('input', renderDropdown);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = searchInput.value.trim();
+        const nq = norm(q);
+        const fHit = FAC_TYPES.find(ft => norm(ft.label).includes(nq) || ft.aliases.some(a => norm(a).includes(nq)));
+        if (fHit) {
+          searchDropdown.classList.remove('open');
+          searchInput.blur();
+          toggleFacility(fHit.key);
+          return;
+        }
+        const m = searchStores(q);
+        if (m.length) pickStore(m[0]);
+      }
+    });
+    btnClearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      btnClearSearch.classList.remove('visible');
+      clearStoreSelection();
+      searchInput.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchDropdown.contains(e.target) && e.target !== searchInput) {
+        searchDropdown.classList.remove('open');
+      }
+    });
+
+    // =========================================================================
+    // 10. FLOOR TABS, BUILDING BUTTONS, MODALS & QR GENERATOR
+    // =========================================================================
+    document.querySelectorAll('.floor-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStore = null;
+        storeCard.classList.add('hidden');
+        renderFloor(btn.dataset.floor);
+        updateFacilityCard();
+        fitToScreen(true);
+      });
+    });
+
+    document.querySelectorAll('.bldg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = btn.dataset.bldg;
+        if (b === 'ALL') {
+          fitToScreen(true, true);
+        } else {
+          const r = BLDG_RECTS[currentFloor] && BLDG_RECTS[currentFloor][b];
+          if (r) focusRect(r[0], r[1], r[2], r[3], 1.8);
+        }
+      });
+    });
+
+    document.getElementById('btnCloseStoreCard').addEventListener('click', clearStoreSelection);
+    document.getElementById('btnClearFacCard').addEventListener('click', clearFacilityFilter);
+
+    const infoModal = document.getElementById('infoModal');
+    const qrModal = document.getElementById('qrModal');
+    const qrCanvas = document.getElementById('qrCanvas');
+    const qrUrlInput = document.getElementById('qrUrlInput');
+
+    document.getElementById('btnInfo').addEventListener('click', () => infoModal.classList.add('open'));
+    document.getElementById('btnQr').addEventListener('click', () => {
+      qrModal.classList.add('open');
+      try {
+        const href = window.location.href || '';
+        const isLocal = href.startsWith('about:') || href.startsWith('blob:') || href.startsWith('file:') || href.includes('srcdoc');
+        qrUrlInput.value = isLocal ? '' : href;
+        MiniQR.drawToCanvas(qrCanvas, qrUrlInput.value);
+      } catch (err) {
+        showToast('QR 코드 생성 중 오류가 발생했습니다.');
+      }
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.remove('open');
+      });
+    });
+
+    [infoModal, qrModal].forEach(m => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      });
+    });
+
+    document.getElementById('btnGenQr').addEventListener('click', () => {
+      try {
+        MiniQR.drawToCanvas(qrCanvas, qrUrlInput.value.trim());
+        showToast('QR코드가 생성되었습니다.');
+      } catch (err) {
+        showToast('URL을 확인해주세요.');
+      }
+    });
+
+    document.getElementById('btnSaveQrPng').addEventListener('click', () => {
+      try {
+        const a = document.createElement('a');
+        a.download = 'triple-street-qr.png';
+        a.href = qrCanvas.toDataURL('image/png');
+        a.click();
+        showToast('QR 이미지(PNG)가 저장되었습니다.');
+      } catch (err) {
+        showToast('이미지 저장에 실패했습니다.');
+      }
+    });
+
+    document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+      try {
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('index.html 파일이 다운로드되었습니다.');
+      } catch (err) {
+        showToast('파일 다운로드에 실패했습니다.');
+      }
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP & RESIZE OBSERVER
+    // =========================================================================
+    function setMapStatus(title, desc, showRetry) {
+      let overlay = document.getElementById('mapStatusOverlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'mapStatusOverlay';
+        overlay.className = 'map-status-overlay';
+        viewport.appendChild(overlay);
+      }
+      overlay.innerHTML = `
+        <strong style="font-size:15px;">${esc(title)}</strong>
+        ${desc ? `<p>${esc(desc)}</p>` : ''}
+        ${showRetry ? '<button type="button" id="btnRetryData" class="btn btn-primary">다시 시도</button>' : ''}
+      `;
+      if (showRetry) {
+        document.getElementById('btnRetryData').addEventListener('click', loadAndStart);
+      }
+    }
+
+    function clearMapStatus() {
+      const overlay = document.getElementById('mapStatusOverlay');
+      if (overlay) overlay.remove();
+    }
+
+    async function loadStoreData() {
+      const res = await fetch('./stores.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.stores) || !Array.isArray(data.facilities)) {
+        throw new Error('Invalid stores.json format');
+      }
+      STORES = data.stores;
+      FACILITIES = data.facilities;
+    }
+
+    let listenersBound = false;
+    async function loadAndStart() {
+      setMapStatus('매장 정보를 불러오는 중...', '잠시만 기다려주세요.', false);
+      try {
+        await loadStoreData();
+        clearMapStatus();
+      } catch (err) {
+        setMapStatus(
+          '매장 데이터를 불러오지 못했습니다.',
+          '네트워크 연결을 확인하거나 잠시 후 다시 시도해주세요. (로컬 파일 직접 실행 시 웹 서버가 필요합니다.)',
+          true
+        );
+        return;
+      }
+
+      let startFloor = '1F';
+      let startStore = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (FLOOR_INFO[params.get('floor')]) startFloor = params.get('floor');
+        startStore = params.get('store') || '';
+      } catch (_) {}
+
+      renderFloor(startFloor);
+      fitToScreen(false);
+      requestAnimationFrame(() => fitToScreen(false));
+
+      if (startStore) {
+        const hits = searchStores(startStore);
+        if (hits.length) setTimeout(() => selectStore(hits[0], true), 200);
+      }
+
+      if (!listenersBound) {
+        listenersBound = true;
+        let lastVw = viewport.clientWidth || window.innerWidth;
+        const onViewportResize = () => {
+          const curVw = viewport.clientWidth || window.innerWidth;
+          if (Math.abs(curVw - lastVw) > 20) {
+            lastVw = curVw;
+            if (!selectedStore && !activeFacType) fitToScreen(false);
+          }
+        };
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(onViewportResize).observe(viewport);
+        }
+        window.addEventListener('resize', onViewportResize);
+      }
+    }
+
+    function init() {
+      loadAndStart();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>
